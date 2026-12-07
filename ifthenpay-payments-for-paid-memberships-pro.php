@@ -1,16 +1,15 @@
 <?php
 /**
  * Plugin Name:       ifthenpay | Payments for Paid Memberships Pro
- * Plugin URI:        https://ifthenpay.com
+ * Plugin URI:        https://github.com/ifthenpay/ifthenpay-payments-for-paid-memberships-pro
  * Description:       Adds ifthenpay as a payment gateway for Paid Memberships Pro: Multibanco, MB WAY, Payshop, Credit Card, Apple Pay, Google Pay and more via Pay by Link.
  * Version:           1.0.0
  * Requires at least: 6.0
  * Requires PHP:      7.4
- * Requires Plugins:  paid-memberships-pro
  * Author:            ifthenpay
  * Author URI:        https://ifthenpay.com/
  * License:           GPLv2 or later
- * License URI:       https://www.gnu.org/licenses/gpl-3.0.html
+ * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       ifthenpay-payments-for-paid-memberships-pro
  * Domain Path:       /languages
  *
@@ -51,7 +50,12 @@ spl_autoload_register(
  * @since 1.0.0
  */
 function ifthenpay_pmpro_boot() {
+	// Paid Memberships Pro is a commercial plugin that is not in the
+	// WordPress.org directory, so it cannot be a `Requires Plugins`
+	// dependency; tell the admin instead of blocking activation.
 	if ( ! class_exists( 'PMProGateway' ) ) {
+		add_action( 'admin_notices', 'ifthenpay_pmpro_missing_notice' );
+
 		return;
 	}
 
@@ -64,6 +68,22 @@ function ifthenpay_pmpro_boot() {
 	}
 }
 add_action( 'plugins_loaded', 'ifthenpay_pmpro_boot', 20 );
+
+/**
+ * Admin notice shown when Paid Memberships Pro is not active.
+ *
+ * @since 1.0.0
+ */
+function ifthenpay_pmpro_missing_notice() {
+	if ( ! current_user_can( 'activate_plugins' ) ) {
+		return;
+	}
+	?>
+	<div class="notice notice-warning">
+		<p><?php esc_html_e( 'ifthenpay | Payments for Paid Memberships Pro needs Paid Memberships Pro to be installed and active. Until then, the ifthenpay gateway stays disabled.', 'ifthenpay-payments-for-paid-memberships-pro' ); ?></p>
+	</div>
+	<?php
+}
 
 /**
  * Enqueues the small additive admin stylesheet and the settings screen's
@@ -93,6 +113,7 @@ function ifthenpay_pmpro_admin_assets() {
 				'confirmDisconnect'       => __( 'Disconnect this ifthenpay Backoffice Key?', 'ifthenpay-payments-for-paid-memberships-pro' ),
 				'requestingActivation'    => __( 'Requesting…', 'ifthenpay-payments-for-paid-memberships-pro' ),
 				'activationRequested'     => __( 'Requested', 'ifthenpay-payments-for-paid-memberships-pro' ),
+				'confirmActivationEmail'  => __( 'This sends an email to ifthenpay support (suporte@ifthenpay.com) with your Backoffice Key, Gateway Key, admin email, site URL and the WordPress, Paid Memberships Pro and plugin versions, so the method can be activated. Send it?', 'ifthenpay-payments-for-paid-memberships-pro' ),
 				'activationRequestSent'   => __( 'Activation request sent. You can request this method again in 24 hours.', 'ifthenpay-payments-for-paid-memberships-pro' ),
 				'activationRequestFailed' => __( 'Could not send the activation request. Please try again.', 'ifthenpay-payments-for-paid-memberships-pro' ),
 			),

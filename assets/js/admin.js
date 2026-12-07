@@ -183,6 +183,11 @@
 		var entity        = String( $button.data( 'entity' ) || '' );
 		var originalLabel = $button.text();
 
+		// Nothing is emailed to ifthenpay unless the merchant agrees.
+		if ( ! window.confirm( ( cfg.i18n && cfg.i18n.confirmActivationEmail ) || '' ) ) {
+			return;
+		}
+
 		$button.prop( 'disabled', true ).text( ( cfg.i18n && cfg.i18n.requestingActivation ) || originalLabel );
 
 		apiPost( 'ifthenpay_pmpro_request_activation', { entity: entity } )

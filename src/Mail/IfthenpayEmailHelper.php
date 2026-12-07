@@ -19,8 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 final class IfthenpayEmailHelper {
 
-	const SUPPORT_EMAIL = 'v.pereira.contacto@gmail.com';
-	//const SUPPORT_EMAIL = 'suporte@ifthenpay.com';
+	const SUPPORT_EMAIL = 'suporte@ifthenpay.com';
 
 	/**
 	 * Static-only helper; not meant to be instantiated.

@@ -2,12 +2,11 @@
 Contributors: ifthenpay
 Tags: ifthenpay, paid memberships pro, membership, payment, multibanco
 Requires at least: 6.0
-Tested up to: 7.0
+Tested up to: 7.1
 Requires PHP: 7.4
 Stable tag: 1.0.0
 License: GPLv2 or later
-License URI: https://www.gnu.org/licenses/gpl-3.0.html
-Requires Plugins: paid-memberships-pro
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 Adds ifthenpay as a payment gateway for Paid Memberships Pro: Multibanco, MB WAY, Payshop, Credit Card and more via Pay-By-Link.
 
@@ -90,9 +89,6 @@ The order is marked Failed or Cancelled once ifthenpay's callback reports the ou
 
 == Changelog ==
 
-= 1.0.1 =
-* "Request Activation" on a not-yet-provisioned payment method now emails ifthenpay's support team directly instead of opening a mailto: link, and is disabled for 24 hours per method after being requested.
-
 = 1.0.0 =
 * Initial release: ifthenpay Pay-By-Link gateway for Paid Memberships Pro.
 
@@ -102,6 +98,7 @@ This plugin connects to the ifthenpay API (https://ifthenpay.com) to create paym
 
 * What it is used for: creating Pay-By-Link payment sessions, listing the Gateway Keys and payment methods available on your ifthenpay Backoffice account, and registering the server-to-server webhook that confirms payment.
 * What data is sent: your ifthenpay Backoffice Key and Gateway Key, the order code, the amount due, a payment description, and your site's webhook URL. No card or banking details are collected or transmitted by this plugin.
+* Activation request email: only when an admin clicks "Request Activation" on a payment method and confirms the prompt (never automatically), the plugin emails ifthenpay support (suporte@ifthenpay.com) your Backoffice Key, Gateway Key, the admin email, your site URL and the WordPress, Paid Memberships Pro and plugin versions, so the method can be provisioned.
 * When data is sent: when an admin loads or saves the ifthenpay settings screen, and when a member checks out using the ifthenpay gateway.
 * Service provider: ifthenpay (https://ifthenpay.com), see their Terms of Service (https://ifthenpay.com/eula/) and Privacy Policy (https://ifthenpay.com/politica-de-privacidade/).
 

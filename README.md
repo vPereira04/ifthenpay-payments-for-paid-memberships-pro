@@ -111,6 +111,7 @@ This plugin integrates with the ifthenpay payment platform to process payments f
   - **What data is sent and when**:
     - When an admin connects/refreshes the settings screen: the Backoffice Key and Gateway Key, to list available Gateway Keys and payment methods.
     - When a member checks out: the order code (`id`), amount, description, language, link expiry date, the enabled payment `accounts`, the pre-selected method, and the success/error/cancel return URLs.
+    - When an admin clicks "Request Activation" on a payment method and confirms the prompt: an email to ifthenpay support (suporte@ifthenpay.com) with the Backoffice Key, Gateway Key, admin email, site URL, and the WordPress, Paid Memberships Pro and plugin versions. Nothing is sent unless the admin confirms.
     - During the server-to-server callback: the order reference, amount, payment method, request ID and an anti-phishing key, sent by ifthenpay back to your site.
   - **End-User License Agreement (EULA)**: [EULA](https://ifthenpay.com/eula/)
   - **Privacy Policy**: [Privacy Policy](https://ifthenpay.com/politica-de-privacidade/)

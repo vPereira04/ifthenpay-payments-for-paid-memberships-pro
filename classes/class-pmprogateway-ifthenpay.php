@@ -317,9 +317,15 @@ class PMProGateway_ifthenpay extends PMProGateway {
 	 * @since 1.0.0
 	 */
 	public static function save_settings_fields() {
+		// PMPro's Payment Settings form already verifies this nonce; checking
+		// it (and the capability) again here keeps this save safe on its own.
+		if ( ! current_user_can( 'manage_options' ) ) {
+			return;
+		}
+		check_admin_referer( 'savesettings', 'pmpro_paymentsettings_nonce' );
+
 		$settings = new SettingsRepository();
 
-		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- nonce already verified by adminpages/paymentsettings.php before save_settings_fields() is invoked.
 		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- SettingsRepository::save_from_request() unslashes each field itself; do not double-unslash here.
 		$settings->save_from_request( $_REQUEST );
 

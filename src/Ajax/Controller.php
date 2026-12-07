@@ -200,6 +200,8 @@ final class Controller {
 	}
 
 	/**
+	 * Stops the request with a 403 JSON error unless the user can manage options.
+	 *
 	 * @since 1.0.0
 	 */
 	private function require_manage_options() {

@@ -114,7 +114,15 @@ final class SettingsRepository {
 	 * @param string $key
 	 */
 	public function save_gateway_key( $key ) {
-		update_option( self::GATEWAY_KEY_OPTION, sanitize_text_field( $key ), false );
+		$key = sanitize_text_field( $key );
+
+		// Only accept a key the connected Backoffice account actually owns
+		// (or an empty one to clear the choice), never a free-form value.
+		if ( '' !== $key && ! isset( $this->get_gateway_key_options()[ $key ] ) ) {
+			return;
+		}
+
+		update_option( self::GATEWAY_KEY_OPTION, $key, false );
 	}
 
 	/**
@@ -255,7 +263,7 @@ final class SettingsRepository {
 		}
 
 		if ( isset( $request['pmpro_ifthenpay_expire_days'] ) ) {
-			update_option( self::EXPIRE_DAYS_OPTION, max( 0, (int) $request['pmpro_ifthenpay_expire_days'] ), false );
+			update_option( self::EXPIRE_DAYS_OPTION, min( 30, max( 0, (int) $request['pmpro_ifthenpay_expire_days'] ) ), false );
 		}
 
 		// Restrict the saved default method to one that is actually active,
