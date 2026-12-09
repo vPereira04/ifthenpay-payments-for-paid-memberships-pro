@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name:       ifthenpay | Payments for Paid Memberships Pro
- * Plugin URI:        https://github.com/ifthenpay/ifthenpay-payments-for-paid-memberships-pro
+ * Plugin URI:        https://ifthenpay.com
  * Description:       Adds ifthenpay as a payment gateway for Paid Memberships Pro: Multibanco, MB WAY, Payshop, Credit Card, Apple Pay, Google Pay and more via Pay by Link.
  * Version:           1.0.0
  * Requires at least: 6.0
